@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cambodia Economy 2026 — Macro Outlook, Risks & Opportunities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #FAF4E8;
+    --gold: #D4A843;
+    --gold-dark: #B8892A;
+    --text: #2C2416;
+    --text-light: #5C4A28;
+    --white: #FFFFFF;
+    --border: #E8DFD0;
+    --shadow: rgba(44,36,22,0.08);
+    --red: #C62828;
+    --green: #2E7D32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0; height: 60px;
+    background: var(--white); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; z-index: 100;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .header-left { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; color: var(--text); letter-spacing: 0.2px; }
+  .header-right { display: flex; align-items: center; gap: 14px; }
+  .counter { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-light); }
+  .progress-wrap { width: 140px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.25s ease; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: 60px; left: 0; width: 48px; bottom: 0;
+    background: var(--white); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 14px; z-index: 90;
+  }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--border); cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .nav-dot:hover { transform: scale(1.25); background: var(--gold); }
+  .nav-dot.active { background: var(--gold-dark); transform: scale(1.3); }
+
+  /* Slides container */
+  .slides {
+    position: fixed; top: 60px; left: 48px; right: 0; bottom: 0;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 52px 64px 96px;
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+  .slide.active {
+    opacity: 1; transform: translateY(0); pointer-events: auto;
+  }
+
+  .slide-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .slide-title {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 36px;
+    line-height: 1.15; color: var(--text); margin-bottom: 18px;
+  }
+  .slide-divider {
+    width: 60px; height: 3px; background: var(--gold); border-radius: 3px; margin-bottom: 26px;
+  }
+  .key-points { font-size: 16px; line-height: 1.6; color: var(--text); }
+  .key-points li { margin-bottom: 10px; padding-left: 4px; }
+  .key-points li strong { color: var(--text); font-weight: 600; }
+
+  /* Visuals */
+  .visual-box {
+    margin-top: 24px; padding: 22px 26px; background: var(--white);
+    border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .visual-box-title {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 14px;
+    color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+  }
+
+  /* Presenter Notes */
+  .presenter-notes {
+    margin-top: 22px; padding: 14px 18px; background: rgba(212,168,67,0.10);
+    border-left: 3px solid var(--gold); border-radius: 6px;
+    font-size: 13.5px; color: var(--text-light); line-height: 1.5;
+  }
+  .presenter-notes strong { color: var(--gold-dark); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14.5px; }
+  thead tr { background: var(--text); color: var(--white); }
+  tbody tr:nth-child(even) { background: rgba(212,168,67,0.06); }
+  tbody tr:hover { background: rgba(212,168,67,0.12); }
+  td, th { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+
+  /* Risk badges */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .badge-high { background: rgba(229,57,53,0.14); color: var(--red); }
+  .badge-med { background: rgba(212,168,67,0.20); color: var(--gold-dark); }
+  .badge-low { background: rgba(76,175,80,0.12); color: var(--green); }
+
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 22px; box-shadow: 0 3px 10px var(--shadow);
+  }
+  .card h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .card p { font-size: 13.5px; color: var(--text-light); line-height: 1.5; }
+  .card-num {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; color: var(--gold); margin-bottom: 6px;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 48px; right: 0; height: 60px;
+    background: var(--white); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 100;
+  }
+  .nav-btn {
+    padding: 10px 22px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--white); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer;
+    transition: all 0.15s ease; font-family: 'DM Sans', sans-serif;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-center { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-light); }
+
+  /* Scrollbar */
+  .slide::-webkit-scrollbar { width: 6px; }
+  .slide::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+
+  @media (max-width: 860px) {
+    .slide { padding: 36px 28px 88px; }
+    .slide-title { font-size: 26px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">Cambodia Economy 2026</div>
+  <div class="header-right">
+    <div class="counter" id="counter">01 / 11</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar"></div>
+
+<div class="slides" id="slides">
+
+  <!-- Slide 1 -->
+  <section class="slide active" id="slide-1">
+    <div class="slide-label">01 — Cover</div>
+    <h2 class="slide-title">Cambodia Economy 2026:<br/>Macro Outlook, Risks & Opportunities</h2>
+    <div class="slide-divider"></div>
+    <ul class="key-points">
+      <li><strong>Prepared for:</strong> Leadership Stakeholders</li>
+      <li><strong>Date:</strong> June 2026</li>
+      <li><strong>Sources:</strong> ADB, IMF Country Report, National Bank of Cambodia, World Bank, Trading Economics</li>
+      <li><strong>Focus:</strong> Economic conditions, sector dynamics, and strategic intelligence for 2026</li>
+    </ul>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Open with the central thesis — Cambodia is stable but fragile, with 5.6% growth masking structural vulnerabilities in banking, debt, and construction.
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide" id="slide-2">
+    <div class="slide-label">02 — Executive Summary</div>
+    <h2 class="slide-title">Key Takeaways</h2>
+    <div class="slide-divider"></div>
+    <ul class="key-points">
+      <li><strong>Moderate Growth:</strong> GDP projected at <strong>~5.6%</strong> in 2026, supported by resilient exports and fully recovered tourism.</li>
+      <li><strong>Sector Shift:</strong> Economy diversifying from garments into electronics, solar panels, and bicycles — but these are early-stage and margin-thin.</li>
+      <li><strong>Banking Stress:</strong> The most critical risk: rising NPLs, tighter liquidity, forced mergers/closures under NBC oversight.</li>
+      <li><strong>Fiscal Constraint:</strong> High external debt (China-backed) limits policy agility; civil-service and military spending crowd out investment.</li>
+      <li><strong>Construction Correction:</strong> Real estate and construction still normalizing after 2022 peak; slow recovery expected through 2026.</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide" id="slide-3">
+    <div class="slide-label">03 — GDP & Growth</div>
+    <h2 class="slide-title">Growth Trajectory & Near-Term Risks</h2>
+    <div class="slide-divider"></div>
+    <div class="visual-box">
+      <div class="visual-box-title">Macro Indicators at a Glance</div>
+      <table>
+        <thead><tr><th>Indicator</th><th>2026 Projection / Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>GDP Growth</td><td><strong>~5.6%</strong></td><td>Broad-based; downside from global demand</td></tr>
+          <tr><td>Tourism</td><td><strong class="badge badge-low">Fully Recovered</span></td><td>Pre-pandemic levels; strong regional visitors</td></tr>
+          <tr><td>Garments & Footwear</td><td><strong class="badge badge-med">Stable / Pressure</span></td><td>Top exporter; margin compression vs Vietnam/Bangladesh</td></tr>
+          <tr><td>Manufacturing</td><td><strong class="badge badge-med">Diversifying</span></td><td>Electronics, bicycles, solar panels — still small share</td></tr>
+          <tr><td>Construction / RE</td><td><strong class="badge badge-high">Correction</span></td><td>Price/sales declines since 2022; slow normalization</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Highlight that 5.6% looks healthy, but the composition matters — tourism recovery is transient, while garment competitiveness is eroding structurally.
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide" id="slide-4">
+    <div class="slide-label">04 — Sectoral Performance</div>
+    <h2 class="slide-title">Industry Landscape & Competitive Position</h2>
+    <div class="slide-divider"></div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h4>Garments & Footwear</h4>
+        <p>Top export earner. Faces margin pressure from rising minimum wages and regional competition from Vietnam and Bangladesh.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h4>Tourism</h4>
+        <p>Back to pre-pandemic revenue. Angkor Wat remains the primary draw; regional visitors (Thailand, Vietnam, China) lead recovery.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h4>Agriculture</h4>
+        <p>Stable growth in rice and rubber exports. Vulnerable to weather shocks and global commodity price swings.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h4>Manufacturing (New)</h4>
+        <p>Electronics, bicycle assembly, and solar-panel manufacturing expanding but remain small relative to garments.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05</div>
+        <h4>Construction & Real Estate</h4>
+        <p>Still in correction phase. Sales and prices down since 2022; normalization expected slowly through 2026.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">06</div>
+        <h4>FDI (Overall)</h4>
+        <p>Moderated from peak levels. China remains largest investor; Japan and South Korea follow. Real estate appetite is cautious.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide" id="slide-5">
+    <div class="slide-label">05 — Fiscal & Debt Context</div>
+    <h2 class="slide-title">External Vulnerabilities & Fiscal Limits</h2>
+    <div class="slide-divider"></div>
+    <ul class="key-points">
+      <li><strong>External Debt:</strong> Substantial exposure to <strong>Chinese lenders</strong>. Debt-to-GDP is high but manageable in the near term.</li>
+      <li><strong>Repayment Scrutiny:</strong> Concessional loan terms for major infrastructure projects are under market and political scrutiny.</li>
+      <li><strong>Budget Pressures:</strong> 2026 budget emphasizes capital expenditure, wage support, and public-sector salaries — leaving limited room for stimulus if shocks hit.</li>
+      <li><strong>Currency:</strong> Riel is effectively dollarized but stable under a quasi-currency-board arrangement with USD. FX reserves and remittances provide a buffer.</li>
+      <li><strong>FDI Selectivity:</strong> Inflows remain positive but selective; real estate faces risk-off sentiment, while agriculture and tourism policy liberalization opens new lanes.</li>
+    </ul>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Emphasize that Cambodia's policy space is narrow. If an external shock occurs (e.g., border tension with Thailand, global demand slump), the government has limited fiscal ammunition to respond.
+    </div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide" id="slide-6">
+    <div class="slide-label">06 — Banking Sector Stress</div>
+    <h2 class="slide-title">The Primary Systemic Risk</h2>
+    <div class="slide-divider"></div>
+    <div class="visual-box">
+      <div class="visual-box-title">Banking Sector Indicators</div>
+      <table>
+        <thead><tr><th>Indicator</th><th>Status</th><th>Implication</th></tr></thead>
+        <tbody>
+          <tr><td>Non-Performing Loans</td><td><span class="badge badge-high">Rising</span></td><td>Credit quality deteriorating, especially in real-estate-linked lending</td></tr>
+          <tr><td>Liquidity</td><td><span class="badge badge-med">Tighter</span></td><td>Less room for banks to extend new credit to SMEs</td></tr>
+          <tr><td>Regulatory Posture</td><td><span class="badge badge-high">Consolidation</span></td><td>NBC forcing mergers and closures; weaker institutions being weeded out</td></tr>
+          <tr><td>Reserve Requirements</td><td><span class="badge badge-med">Higher</span></td><td>Reduced lending capacity; intended to strengthen system resilience</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="key-points" style="margin-top: 18px;">
+      <li><strong>Systemic Importance:</strong> Banking fragility is the single largest threat to broad-based economic stability in 2026.</li>
+      <li><strong>SME Impact:</strong> Construction developers and small businesses relying on bank credit face the most immediate squeeze.</li>
+    </ul>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Frame this as a "stress test" scenario — if external shocks hit, the banking sector may lack the liquidity to absorb the blow without government intervention.
+    </div>
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide" id="slide-7">
+    <div class="slide-label">07 — Key Opportunities</div>
+    <h2 class="slide-title">Growth Engines & Recovery Levers</h2>
+    <div class="slide-divider"></div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-num">A</div>
+        <h4>Tourism Momentum</h4>
+        <p>Full pre-pandemic recovery creates jobs and foreign-exchange inflows. Regional visitors are the backbone.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">B</div>
+        <h4>Manufacturing Diversification</h4>
+        <p>Electronics, solar panels, and bicycles reduce over-reliance on garments. Early stage but strategically important.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">C</div>
+        <h4>Policy Liberalization</h4>
+        <p>New investment lanes in agriculture and tourism are opening. Targeted policy support is helping nascent sectors scale.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">D</div>
+        <h4>Currency Stability</h4>
+        <p>Dollarization peg and healthy FX reserves provide macro stability and investor confidence in the near term.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">E</div>
+        <h4>FDI Selectivity</h4>
+        <p>Despite moderated flows, China, Japan, and South Korea continue to invest. Sectoral selectivity is reducing speculative risk.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">F</div>
+        <h4>Digital & Services</h4>
+        <p>E-commerce and fintech adoption are accelerating, providing diversification beyond traditional sectors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide" id="slide-8">
+    <div class="slide-label">08 — Risk Register</div>
+    <h2 class="slide-title">Top Risks Requiring Monitoring</h2>
+    <div class="slide-divider"></div>
+    <div class="visual-box">
+      <table>
+        <thead><tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation Path</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Banking Sector Fragility</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Continue NBC consolidation; strengthen resolution framework</td>
+          </tr>
+          <tr>
+            <td><strong>External Debt Servicing</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>Diversify lender base; lengthen repayment terms</td>
+          </tr>
+          <tr>
+            <td><strong>Construction Correction</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Allow market adjustment; prevent speculative bubbles</td>
+          </tr>
+          <tr>
+            <td><strong>Garment Competition</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Upskill workforce; improve productivity and compliance</td>
+          </tr>
+          <tr>
+            <td><strong>Global Demand Uncertainty</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>Build fiscal buffers; expand regional trade agreements</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Slide 9 -->
+  <section class="slide" id="slide-9">
+    <div class="slide-label">09 — Trade & Regional Context</div>
+    <h2 class="slide-title">Thailand Dependency & Substitution Feasibility</h2>
+    <div class="slide-divider"></div>
+    <ul class="key-points">
+      <li><strong>Thai Market Dominance:</strong> Thailand is Cambodia's primary source of processed food, beverages, and cosmetics — particularly noodles (60–70% market share), beer (ThaiBev), and cosmetics (Mistine).</li>
+      <li><strong>Services Lock-In:</strong> Thai operators have significant presence in hospitality (Anantara, Centara), gaming (NagaWorld), and medical tourism.</li>
+      <li><strong>Substitution Feasibility:</strong>
+        <ul>
+          <li>Consumer goods: <strong>Highly substitutable</strong> via Vietnam, South Korea, China</li>
+          <li>Services: <strong>Harder to replace</strong> — Thai medical and hospitality infrastructure is not immediately replicable</li>
+        </ul>
+      </li>
+      <li><strong>Strategic Leverage:</strong> Long-term Thai FMCG leverage is fragile if sentiment or price shifts persist; services-sector leverage is more durable.</li>
+    </ul>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> This slide bridges trade dependency with the earlier risk register. Use it to show how external shocks could compound banking and fiscal stress.
+    </div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide" id="slide-10">
+    <div class="slide-label">10 — Investment Thesis</div>
+    <h2 class="slide-title">Strategic Positioning for 2026–2028</h2>
+    <div class="slide-divider"></div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-num">Bull</div>
+        <h4>Optimistic Scenario</h4>
+        <p>Tourism continues to roar; manufacturing diversification gains traction; banking consolidation completes without systemic fallout. Cambodia captures FDI fleeing higher-cost neighbors. GDP sustains 5.5–6% growth through 2028.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Bear</div>
+        <h4>Stress Scenario</h4>
+        <p>Construction correction deepens; NPLs spike further; external debt servicing crowds out social spending; regional tensions (Thailand) disrupt trade. Growth falls below 4%; currency pressure emerges.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">Base</div>
+        <h4>Most Likely Path</h4>
+        <p>Growth stabilizes around 5–5.5%; banking sector slowly heals; tourism remains strong; manufacturing diversification is slow but steady. External shocks remain the primary wildcard.</p>
+      </div>
+    </div>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Ask stakeholders which scenario they believe is most likely and why. Use this to surface hidden assumptions about Thailand relations, banking reform pace, and FDI outlook.
+    </div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide" id="slide-11">
+    <div class="slide-label">11 — Next Steps & Actions</div>
+    <h2 class="slide-title">Recommended Intelligence & Policy Actions</h2>
+    <div class="slide-divider"></div>
+    <div class="visual-box">
+      <div class="visual-box-title">Priority Actions</div>
+      <table>
+        <thead><tr><th>#</th><th>Action</th><th>Owner / Target</th><th>Timeline</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><strong>Monitor pilot yields</strong> from manufacturing and tourism to confirm recovery breadth</td><td>Economic team</td><td>Ongoing</td></tr>
+          <tr><td>02</td><td><strong>Track banking NPL trends</strong> and NBC consolidation announcements</td><td>Financial sector analyst</td><td>Monthly</td></tr>
+          <tr><td>03</td><td><strong>Assess cross-border logistics</strong> resilience with Thailand (Poipet corridor)</td><td>Trade / logistics lead</td><td>Q3 2026</td></tr>
+          <tr><td>04</td><td><strong>Map FDI pipeline</strong> by sector and source country to identify emerging opportunities</td><td>Investment promotion</td><td>Q4 2026</td></tr>
+          <tr><td>05</td><td><strong>Scenario plan</strong> for Thailand trade disruption or political escalation</td><td>Risk / strategy office</td><td>Q3 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="presenter-notes">
+      <strong>Presenter note:</strong> Emphasize that intelligence gaps (scam impact, Thailand tension details) should be closed before the next strategic review. Recommend dedicated research sprints for those topics.
+    </div>
+  </section>
+
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="moveSlide(-1)">← Previous</button>
+  <div class="nav-center" id="navCenter">Slide 1 of 11</div>
+  <button class="nav-btn" id="nextBtn" onclick="moveSlide(1)">Next →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const navCenter = document.getElementById('navCenter');
+  const sidebar = document.getElementById('sidebar');
+
+  // Build sidebar dots
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    sidebar.appendChild(dot);
+  }
+  const dots = Array.from(sidebar.querySelectorAll('.nav-dot'));
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    navCenter.textContent = 'Slide ' + (current + 1) + ' of ' + total;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= total) return;
+    current = i;
+    updateUI();
+  }
+  function moveSlide(dir) { goTo(current + dir); }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); moveSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); moveSlide(-1); }
+    if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+  });
+
+  updateUI();
+</script>
+
+</body>
+</html>
